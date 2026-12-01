@@ -62,7 +62,8 @@
     html.dark .static-page th { background: #2a2a2a; border-color: #444; }
     html.dark .static-page td { border-color: #444; }
     .static-page .check-list li { margin-bottom: 0.4rem; }
-  </style>
+      @media (max-width: 700px) { .static-page table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } .static-page th, .static-page td { padding: 0.45rem 0.5rem; } }
+</style>
   <script>
     (function() {
       var isInIframe = window.self !== window.top;
