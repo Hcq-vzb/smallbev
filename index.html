@@ -142,7 +142,23 @@
       }
     })();
   </script>
-<!--wb-style-fallback--><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript><!--wb-style-fallback--></head>
+<!--wb-style-fallback--><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript><!--wb-style-fallback--><style id="mobile-fix">
+/* 移动端适配补丁 2026-12-03：见 _fix_mobile_spa.py 注释 */
+@media (max-width: 1023px) {
+  html, body { overflow-x: hidden !important; max-width: 100% !important; }
+  /* logo 固定 300px + flex-shrink-0 是小屏挤爆 header 的主因 */
+  header a[href="/"] { width: auto !important; max-width: 170px !important;
+    flex-shrink: 1 !important; min-width: 0 !important; }
+  header a[href="/"] img { max-width: 170px !important; width: auto !important;
+    height: auto !important; max-height: 56px !important; }
+  header .h-24 { height: 64px !important; }
+  /* hover 提示框：手机没有 hover，opacity 隐藏仍占布局 → 撑破整页 */
+  div[class*="bottom-full"] { display: none !important; }
+  /* 横向卡片轨道：允许内部滚动，不再撑破 body */
+  .overflow-visible > .flex-shrink-0 { max-width: 78vw; }
+}
+</style>
+</head>
 <body>
   <div id="root"></div>
   
